@@ -1,6 +1,3 @@
-**Title**: Usage
-
-```markdown
 # Usage
 
 FlexiSoftMdReader is a command-line tool for viewing Markdown files.
@@ -82,4 +79,3 @@ If a font cannot be loaded, the viewer automatically uses a safe system font.
 Image paths in Markdown are resolved relative to the file's directory.
 
 Example: If opening `docs/README.md` with `![](images/logo.png)`, the image is loaded from `docs/images/logo.png`.
-```
