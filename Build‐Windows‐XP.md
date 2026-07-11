@@ -1,5 +1,3 @@
-# Building for Windows XP
-
 FlexiSoftMdReader is built to be compatible with Windows XP (subsystem 5.01).
 
 ## Requirements
