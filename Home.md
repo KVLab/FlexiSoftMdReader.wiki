@@ -1,6 +1,3 @@
-**Title**: Home
-
-```markdown
 # FlexiSoftMdReader Wiki
 
 Welcome to the FlexiSoftMdReader wiki.
@@ -38,4 +35,4 @@ For detailed usage, see [Usage](Usage).
 - **GitHub**: https://github.com/KVLab/FlexiSoftMdReader
 - **Source**: C++ Win32 application
 - **License**: See repository for details
-```
+
