@@ -7,7 +7,7 @@ FlexiSoftMdReader is a lightweight standalone Markdown viewer for Windows XP and
 ## Quick Links
 
 - **[Usage](Usage)** – Command line usage examples
-- **[Build Windows XP](Build-Windows-XP)** – How to build with XP support
+- **[Build Windows XP](https://github.com/KVLab/FlexiSoftMdReader/wiki/Build%E2%80%90Windows%E2%80%90XP)** – How to build with XP support
 - **[Markdown Support](Markdown-Support)** – Supported Markdown syntax
 - **[Font Handling](Font-Handling)** – Font configuration
 - **[FlexiSoft Runtime Integration](FlexiSoft-Runtime-Integration)** – Runtime integration guide
