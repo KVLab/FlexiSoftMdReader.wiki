@@ -1,5 +1,3 @@
-# Usage
-
 FlexiSoftMdReader is a command-line tool for viewing Markdown files.
 
 ## Basic Command
