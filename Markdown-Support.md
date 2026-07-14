@@ -1,105 +1,105 @@
-FlexiSoftMdReader supports common Markdown syntax for documentation display.
+# Markdown Support
 
-## Supported Elements
+FlexiSoftMdReader supports a practical Markdown subset for local service documentation.
 
-### Headings
+It is not a full GitHub Flavored Markdown renderer. The goal is simple and reliable local display on older Windows systems.
 
-```markdown
-# Level 1
-## Level 2
-### Level 3
-```
+## Supported syntax
 
-Supported: Levels 1, 2, 3
-
-### Lists
-
-**Bullet lists:**
+## Headings
 
 ```markdown
-- Item 1
-- Item 2
-- Item 3
+# Heading 1
+## Heading 2
+### Heading 3
 ```
 
-**Numbered lists:**
+## Lists
 
 ```markdown
-1. First
-2. Second
-3. Third
+- item
+- item
+- item
 ```
-
-### Code
-
-**Inline:**
 
 ```markdown
-This is `code` in text.
+1. first
+2. second
+3. third
 ```
 
-**Blocks:**
+## Emphasis
+
+```markdown
+**bold text**
+*italic text*
+```
+
+## Inline code
+
+```markdown
+Use `FlexiSoftMdReader.exe` to open a document.
+```
+
+## Fenced code blocks
 
 ````markdown
-```cpp
-#include <windows.h>
+```bat
+FlexiSoftMdReader.exe "examples\markdown_basic.md"
 ```
 ````
 
-### Text Formatting
+## Tables
+
+Simple Markdown tables are rendered as readable text.
 
 ```markdown
-**bold**
-*italic*
-***bold and italic***
+| Name | Description |
+| --- | --- |
+| README.md | main documentation |
+| examples | sample files |
 ```
 
-### Tables
+## Links
+
+Links are displayed as text.
 
 ```markdown
-| Column 1 | Column 2 |
-|----------|----------|
-| Cell A   | Cell B   |
+[GitHub](https://github.com/KVLab/FlexiSoftMdReader)
 ```
 
-Tables are displayed as readable preformatted text.
+## Images
 
-### Images
+Relative image paths are supported.
 
 ```markdown
-![alt text](relative/path.png)
+![Sample image](assets/sample_image.png)
+![Warning icon](assets/warning_icon.png)
 ```
 
-Paths are relative to the Markdown file directory.
+If the opened file is:
 
-**Supported formats**: PNG, JPG, GIF, BMP
-
-### Links
-
-```markdown
-[text](url)
+```text
+examples\markdown_images.md
 ```
 
-Links are displayed as text (not clickable).
+then images are loaded from:
 
-## Not Supported
+```text
+examples\assets\sample_image.png
+examples\assets\warning_icon.png
+```
 
-- HTML tags
-- Subscript/Superscript (H~2~O)
-- Strikethrough (~~text~~)
-- Task lists (- [x] Task)
-- Footnotes
-- Emojis
-- Complex table formatting
+Supported image formats:
 
-## Character Encoding
+```text
+PNG, JPG/JPEG, GIF, BMP
+```
 
-Accepts UTF-8 with or without BOM. Suitable for multilingual documentation (Czech, Ukrainian, German, French, etc.).
+## Intentional limitations
 
-## Image Path Resolution
-
-When opening `docs/README.md`:
-- Reference `![](images/logo.png)`
-- Resolves to `docs/images/logo.png`
-
-Paths must use backslashes (`\`) on Windows.
+- no JavaScript
+- no external CSS
+- no editing
+- no advanced GitHub-specific extensions
+- simple table rendering only

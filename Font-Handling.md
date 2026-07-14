@@ -1,83 +1,49 @@
-FlexiSoftMdReader supports flexible font configuration.
+# Font Handling
 
-## System Fonts
+FlexiSoftMdReader accepts an optional second command line argument for font selection.
 
-Specify any installed system font by name:
+The font argument can be:
 
-```batch
-FlexiSoftMdReader.exe "file.md" "Tahoma"
-FlexiSoftMdReader.exe "file.md" "Arial"
-FlexiSoftMdReader.exe "file.md" "Courier New"
+- a Windows system font name,
+- a path to a TrueType font file.
+
+## Default font
+
+If no font is specified, the viewer uses a safe system font.
+
+```bat
+FlexiSoftMdReader.exe "examples\markdown_basic.md"
 ```
 
-If the font exists on the system, it is used. Otherwise falls back to default.
+## System font
 
-## Font Files
-
-Specify a path to a TrueType (.ttf) file:
-
-```batch
-FlexiSoftMdReader.exe "file.md" "fonts\CustomFont.ttf"
-FlexiSoftMdReader.exe "file.md" "C:\Fonts\NotoSans-Regular.ttf"
+```bat
+FlexiSoftMdReader.exe "examples\markdown_basic.md" "Tahoma"
+FlexiSoftMdReader.exe "examples\markdown_basic.md" "Arial"
 ```
 
-If the file exists and can be loaded, it is used.
+## Font file
 
-## Default Font
+The release package includes a sample font under:
 
-If no font argument is provided:
-
-```batch
-FlexiSoftMdReader.exe "file.md"
+```text
+examples\fonts\NotoSans-Regular.ttf
 ```
 
-Uses Windows default GUI font (safest for compatibility).
+Run:
 
-## Fallback Behavior
-
-When a font is specified, the viewer tries:
-
-1. **Font file** – Is it a valid `.ttf`?
-2. **Font face** – Is it a system font?
-3. **Default** – Use Windows GUI font
-
-This ensures the viewer always has a usable font.
-
-## Unicode Support
-
-For multilingual documentation, use Unicode fonts:
-
-- **Tahoma** – Western and Cyrillic
-- **Arial** – Wide Unicode support
-- **Segoe UI** – Comprehensive Unicode
-- **NotoSans** – Extensive multi-script support
-
-## Relative vs. Absolute Paths
-
-**Relative paths** (relative to current directory):
-```batch
-FlexiSoftMdReader.exe "file.md" "fonts\custom.ttf"
+```bat
+FlexiSoftMdReader.exe "examples\markdown_basic.md" "examples\fonts\NotoSans-Regular.ttf"
 ```
 
-**Absolute paths**:
-```batch
-FlexiSoftMdReader.exe "file.md" "C:\Program Files\App\fonts\custom.ttf"
-```
+## Fallback behavior
 
-Both work. Relative paths are often more portable.
+If the requested font file cannot be loaded, or if the requested system font is not available, the viewer falls back to a safe system font.
 
-## Examples
+This is intentional. Documentation should still open even when the preferred font is missing.
 
-```batch
-# Default (always works)
-FlexiSoftMdReader.exe "docs\README.md"
+## Practical notes
 
-# System font (Czech documentation)
-FlexiSoftMdReader.exe "docs\MANUAL_cz.md" "Tahoma"
-
-# Custom font (Ukrainian documentation)
-FlexiSoftMdReader.exe "docs\MANUAL_uk.md" "fonts\NotoSans-Regular.ttf"
-
-# If font not found, falls back to default
-FlexiSoftMdReader.exe "docs\README.md" "NonExistent.ttf"
-```
+- Quote font paths that contain spaces.
+- Keep bundled fonts close to the documentation package.
+- For portable release packages, use a relative font path such as `examples\fonts\NotoSans-Regular.ttf`.

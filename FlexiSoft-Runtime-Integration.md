@@ -1,74 +1,57 @@
-FlexiSoftMdReader is designed for use with FlexiSoft Runtime.
+# FlexiSoft Runtime Integration
 
-## Runtime Context
+This page describes optional integration with another application.
 
-FlexiSoft Runtime is a tool for managing machine fleets, especially legacy systems running Windows XP. When users need to view documentation, FlexiSoft Runtime launches FlexiSoftMdReader.
+FlexiSoftMdReader can be launched by any program that needs to open local Markdown documentation in a controlled read-only viewer.
 
-## How Runtime Calls the Viewer
+## Basic call
 
-Runtime passes document path and font:
-
-```batch
-FlexiSoftMdReader.exe "docs\README_cz.md" "Tahoma"
-FlexiSoftMdReader.exe "docs\MANUAL_uk.md" "fonts\NotoSans-Regular.ttf"
+```bat
+FlexiSoftMdReader.exe "<markdown-file>" [font]
 ```
 
-## Parameters
+## Example
 
-1. **Document path** – Markdown file to display
-2. **Font** – System font or TTF file path
-
-## Window Behavior
-
-- Opens as standalone window
-- Runtime continues running (doesn't wait)
-- User can keep documentation open while using runtime
-- Multiple windows can be open at once
-- Closing window doesn't affect runtime
-
-## File Organization
-
-Runtime documentation structure:
-
-```
-FlexiSoft_runtime/
-├── docs/
-│   ├── README.md
-│   ├── README_cz.md
-│   ├── MANUAL_uk.md
-│   └── images/
-├── FlexiSoftMdReader.exe
-└── fonts/  (optional)
-    └── *.ttf
+```bat
+FlexiSoftMdReader.exe "examples\markdown_basic.md"
+FlexiSoftMdReader.exe "examples\markdown_basic.md" "Tahoma"
+FlexiSoftMdReader.exe "examples\markdown_basic.md" "examples\fonts\NotoSans-Regular.ttf"
 ```
 
-## Image Paths
+## Integration notes
 
-Images in Markdown are resolved relative to the document directory.
+An external application can pass:
 
-Example: `docs/README.md` with `![](images/logo.png)` looks for `docs/images/logo.png`.
+- the Markdown file path,
+- an optional effective UI font,
+- either a font face name or a font file path.
 
-## Font Selection
+The viewer does not modify the opened file and does not change Windows file associations.
 
-Runtime determines appropriate font based on:
-- User language
-- System fonts available
-- Custom fonts packaged with runtime
+## Font fallback
 
-## Error Handling
+If the requested font cannot be loaded, FlexiSoftMdReader uses a safe system font.
 
-If document file cannot be found, FlexiSoftMdReader displays error. Runtime should:
+This allows the documentation to open even if an optional bundled font is missing.
 
-1. Verify document path exists
-2. Handle viewer exit codes
-3. Provide user feedback
+## Relative paths
 
-## XP Compatibility
+Images inside the Markdown file are resolved relative to the Markdown file location.
 
-FlexiSoftMdReader targets subsystem 5.01 (Windows XP). Works on:
+For example:
 
-- Windows XP SP3
-- Windows Vista and later
-- All modern Windows versions
+```markdown
+![Sample image](assets/sample_image.png)
+```
 
-On Windows XP where .md viewers don't exist, FlexiSoftMdReader provides reliable documentation display.
+opened from:
+
+```text
+examples\markdown_images.md
+```
+
+loads:
+
+```text
+examples\assets\sample_image.png
+```

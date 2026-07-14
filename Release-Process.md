@@ -1,104 +1,142 @@
-How to create and publish releases of FlexiSoftMdReader.
+# Release Process
 
-## Pre-Release Checklist
+This page describes the clean manual release process.
 
-- [ ] All code changes committed
-- [ ] No uncommitted changes
-- [ ] Code review completed
-- [ ] Documentation updated
+The source repository should stay clean. Build output and release packages should be uploaded to GitHub Releases, not committed to the repository.
 
-## Build Release
+## 1. Check repository state
 
-1. Open `FlexiSoftMdReader.sln`
-2. Select **Release | Win32**
-3. **Build** (Ctrl+B)
-4. Verify build succeeds
-
-## Verify XP Compatibility
-
-```batch
-dumpbin /headers FlexiSoftMdReader\Release\FlexiSoftMdReader.exe | findstr /i "subsystem machine"
+```bat
+git switch master
+git pull --ff-only
+git status
 ```
 
-**Must show**:
-```
-  14C machine (x86)
-  5.01 subsystem version
-```
+Expected:
 
-If not, do not release.
-
-## Test on Windows XP (Recommended)
-
-1. Copy executable to Windows XP machine or VM
-2. Test opening a Markdown file
-3. Test font argument (system font)
-4. Test font file (if available)
-5. Verify everything works
-
-## Copy Executable
-
-```batch
-copy FlexiSoftMdReader\Release\FlexiSoftMdReader.exe dist\
-copy FlexiSoftMdReader\Release\FlexiSoftMdReader.exe release\v0.1.0\
+```text
+nothing to commit, working tree clean
 ```
 
-## Create Distribution ZIP
+## 2. Check tag
 
-Package `release/v0.1.0/FlexiSoftMdReader_v0.1.0_win32_xp.zip` with:
+For v1.0, the tag should point to the same commit as `master`.
 
-- `FlexiSoftMdReader.exe`
-- `README.md`
-- `examples/README.md`
-- `examples/usage_*.md` (3 files)
-- `examples/markdown_*.md` (3 files)
-- `examples/assets/*.png`
-- `release/v0.1.0/RELEASE_NOTES.md`
+```bat
+git show --no-patch --oneline master
+git show --no-patch --oneline v1.0
+```
 
-## Calculate Checksums
+If the tag must be moved to the current commit:
 
-```batch
+```bat
+git tag -d v1.0
+git push origin --delete v1.0
+
+git tag v1.0
+git push origin v1.0
+```
+
+## 3. Build executable
+
+Build:
+
+```text
+Release | Win32
+```
+
+Verify XP-compatible output:
+
+```bat
+dumpbin /headers FlexiSoftMdReader.exe | findstr /i "subsystem machine"
+```
+
+Expected:
+
+```text
+14C machine (x86)
+5.01 subsystem version
+2 subsystem (Windows GUI)
+```
+
+## 4. Prepare release ZIP
+
+The release ZIP should contain:
+
+```text
+FlexiSoftMdReader_v1.0_win32_xp/
+  FlexiSoftMdReader.exe
+  README.md
+  examples/
+    assets/
+      sample_image.png
+      warning_icon.png
+    fonts/
+      NotoSans-Regular.ttf
+    markdown_basic.md
+    markdown_images.md
+    markdown_tables.md
+```
+
+## 5. Calculate SHA256
+
+```bat
 certutil -hashfile FlexiSoftMdReader.exe SHA256
-certutil -hashfile FlexiSoftMdReader_v0.1.0_win32_xp.zip SHA256
+certutil -hashfile FlexiSoftMdReader_v1.0_win32_xp.zip SHA256
 ```
 
-Save to `release/v0.1.0/SHA256SUMS.txt`
+Create:
 
-## Git Commit
-
-```batch
-git add -A
-git commit -m "Release v0.1.0: [description]"
-git push origin master
+```text
+SHA256SUMS.txt
 ```
 
-## GitHub Release (Manual)
+with:
 
-1. Go to https://github.com/KVLab/FlexiSoftMdReader/releases
-2. Click **Create a new release**
-3. **Tag**: `v0.1.0`
-4. **Title**: `FlexiSoftMdReader v0.1.0`
-5. **Description**: Copy from `RELEASE_NOTES.md`
-6. **Upload files**:
-   - `FlexiSoftMdReader.exe`
-   - `FlexiSoftMdReader_v0.1.0_win32_xp.zip`
-   - `SHA256SUMS.txt`
-   - `RELEASE_NOTES.md`
-7. Click **Publish release**
+```text
+<hash>  FlexiSoftMdReader.exe
+<hash>  FlexiSoftMdReader_v1.0_win32_xp.zip
+```
 
-## Post-Release
+## 6. Create GitHub release
 
-- [ ] Verify GitHub Release published
-- [ ] Download and test release package
-- [ ] Verify checksums match
-- [ ] Update documentation if needed
-- [ ] Close any release-related issues
+Create a release from tag:
 
-## Version Numbers
+```text
+v1.0
+```
 
-- `v0.1.0` – Initial release
-- `v0.2.0` – New features
-- `v0.1.1` – Bug fixes
-- `v1.0.0` – Stable release
+Release title:
 
-Use semantic versioning.
+```text
+FlexiSoftMdReader v1.0
+```
+
+Upload only:
+
+```text
+FlexiSoftMdReader.exe
+FlexiSoftMdReader_v1.0_win32_xp.zip
+SHA256SUMS.txt
+```
+
+The release description should be pasted into the GitHub release text field.
+
+Do not upload release notes as a separate `.md` asset unless intentionally needed.
+
+## 7. Do not commit generated files
+
+Do not commit:
+
+```text
+dist/
+release/
+Release/
+Debug/
+*.exe
+*.zip
+*.pdb
+*.ilk
+*.obj
+*.tlog
+```

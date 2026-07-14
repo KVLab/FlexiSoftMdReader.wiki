@@ -1,81 +1,78 @@
-FlexiSoftMdReader is built to be compatible with Windows XP (subsystem 5.01).
+# Build Windows XP
 
-## Requirements
+This project is a small Win32 application. For XP-compatible output, build it as a 32-bit Windows GUI executable with an XP-compatible toolset.
 
-- **Visual Studio** 2015 or later
-- **XP Toolset (v141_xp)** – Must be installed
-- **Windows SDK** – Usually included with Visual Studio
+## Recommended configuration
 
-## Installing XP Toolset
+```text
+Configuration: Release
+Platform: Win32
+Subsystem: Windows GUI
+Minimum subsystem version: 5.01
+Runtime library: static runtime (/MT)
+```
 
-If not already installed:
+## Visual Studio
 
-1. Open **Visual Studio Installer**
-2. Click **Modify**
-3. Go to **Individual components**
-4. Search for "XP"
-5. Install:
-   - MSVC v141 - VS 2015 C++ build tools (v14.1)
-   - Windows XP Support for C++
-6. Click **Modify** to install
+Open:
 
-## Build Steps
+```text
+FlexiSoftMdReader.sln
+```
 
-1. Open `FlexiSoftMdReader.sln` in Visual Studio
-2. Select **Release | Win32** configuration
-3. Press **Ctrl+B** or **Build > Build Solution**
-4. Wait for completion
+Select:
 
-Output: `FlexiSoftMdReader\Release\FlexiSoftMdReader.exe`
+```text
+Release | Win32
+```
 
-## Build Settings
+Build the solution.
 
-| Setting | Value | Purpose |
-|---------|-------|---------|
-| Platform Toolset | v141_xp | Windows XP support |
-| Character Set | Unicode | Proper text encoding |
-| Runtime | MultiThreaded (/MT) | Static linking, no DLL deps |
-| Subsystem | Windows (GUI) | Graphical application |
-| Minimum Version | 5.01 | XP subsystem version |
-| Preprocessor | WINVER=0x0501; _WIN32_WINNT=0x0501 | XP API subset |
+## XP compatibility check
 
-## Verifying XP Compatibility
+After building, check the executable headers:
 
-After building, verify with:
-
-```batch
+```bat
 dumpbin /headers FlexiSoftMdReader.exe | findstr /i "subsystem machine"
 ```
 
-**Expected output**:
+Expected lines for XP-compatible output:
 
+```text
+14C machine (x86)
+5.01 subsystem version
+2 subsystem (Windows GUI)
 ```
-  14C machine (x86)
-  5.01 subsystem version
-  2 subsystem (Windows GUI)
+
+If the subsystem version is not `5.01`, the executable is not XP-compatible.
+
+## Dependencies
+
+The application is intended to avoid external frameworks:
+
+- no .NET
+- no WebView2
+- no Qt
+- no MFC
+
+With static runtime, the release executable should not require a Visual C++ Redistributable on the target machine.
+
+## Build output
+
+Do not commit build output to the source repository.
+
+Ignored/generated examples:
+
+```text
+.vs/
+Debug/
+Release/
+x64/
+Win32/
+*.obj
+*.pdb
+*.ilk
+*.tlog
+*.exe
+*.zip
 ```
-
-If subsystem is not `5.01`, the build is not XP-compatible.
-
-## Testing on Windows XP
-
-1. Copy executable to Windows XP machine or VM
-2. Create a test Markdown file
-3. Run: `FlexiSoftMdReader.exe "test.md"`
-4. Verify window opens and displays content
-
-## Troubleshooting
-
-### Error: "XP Toolset not found"
-
-Install v141_xp via Visual Studio Installer (see Requirements).
-
-### Error: "Windows SDK not found"
-
-Reinstall Visual Studio and select Windows SDK during installation.
-
-### Build succeeds but dumpbin shows wrong subsystem
-
-Ensure you selected **Release | Win32**, not Debug or x64.
-
-Rebuild: **Build > Clean Solution**, then **Ctrl+B**.

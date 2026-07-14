@@ -1,79 +1,76 @@
-FlexiSoftMdReader is a command-line tool for viewing Markdown files.
+# Usage
 
-## Basic Command
+FlexiSoftMdReader is launched from the command line with a Markdown file path and an optional font argument.
 
-```batch
-FlexiSoftMdReader.exe "<path>" [font]
+## Basic command
+
+```bat
+FlexiSoftMdReader.exe "<markdown-file>" [font]
 ```
 
 ## Parameters
 
-- `<path>` – Path to Markdown file (required)
-- `[font]` – Optional font (system font name or `.ttf` file path)
+| Parameter | Required | Description |
+| --- | --- | --- |
+| `<markdown-file>` | yes | Path to the Markdown file to open. |
+| `[font]` | no | System font name or path to a TrueType font file. |
 
-## Examples
+## Included examples
 
-### Default Font
+Open the basic Markdown example:
 
-```batch
-FlexiSoftMdReader.exe "docs\README.md"
+```bat
+FlexiSoftMdReader.exe "examples\markdown_basic.md"
 ```
 
-### System Font
+Open the table example:
 
-```batch
-FlexiSoftMdReader.exe "docs\README.md" "Tahoma"
-FlexiSoftMdReader.exe "docs\README.md" "Arial"
+```bat
+FlexiSoftMdReader.exe "examples\markdown_tables.md"
 ```
 
-### Font File
+Open the image example:
 
-```batch
-FlexiSoftMdReader.exe "docs\README.md" "fonts\NotoSans.ttf"
+```bat
+FlexiSoftMdReader.exe "examples\markdown_images.md"
 ```
 
-## Paths
+## System font
 
-### Relative Paths
-
-```batch
-FlexiSoftMdReader.exe "..\docs\README.md"
-FlexiSoftMdReader.exe ".\examples\markdown_basic.md"
+```bat
+FlexiSoftMdReader.exe "examples\markdown_basic.md" "Tahoma"
+FlexiSoftMdReader.exe "examples\markdown_basic.md" "Arial"
 ```
 
-### Absolute Paths
+## Font file
 
-```batch
-FlexiSoftMdReader.exe "C:\Users\Alice\docs\README.md"
+The release package includes a sample font in `examples\fonts`.
+
+```bat
+FlexiSoftMdReader.exe "examples\markdown_basic.md" "examples\fonts\NotoSans-Regular.ttf"
 ```
 
-### Paths with Spaces
+## Paths with spaces
 
-Always quote paths with spaces:
+Always quote paths that may contain spaces:
 
-```batch
+```bat
 FlexiSoftMdReader.exe "My Documents\README.md"
+FlexiSoftMdReader.exe "examples\markdown_basic.md" "examples\fonts\NotoSans-Regular.ttf"
 ```
 
-## From Batch Files
+## Image paths
 
-```batch
-@echo off
-FlexiSoftMdReader.exe "%CD%\docs\README.md" "Tahoma"
+Image paths inside Markdown are resolved relative to the opened Markdown file.
+
+Example inside `examples\markdown_images.md`:
+
+```markdown
+![Sample image](assets/sample_image.png)
 ```
 
-## Font Behavior
+The image is loaded from:
 
-When a font is specified:
-
-1. Try to load as TTF file
-2. Try to find as system font
-3. Fall back to Windows default
-
-If a font cannot be loaded, the viewer automatically uses a safe system font.
-
-## Image Resolution
-
-Image paths in Markdown are resolved relative to the file's directory.
-
-Example: If opening `docs/README.md` with `![](images/logo.png)`, the image is loaded from `docs/images/logo.png`.
+```text
+examples\assets\sample_image.png
+```

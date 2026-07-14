@@ -1,38 +1,41 @@
 # FlexiSoftMdReader Wiki
 
-Welcome to the FlexiSoftMdReader wiki.
+FlexiSoftMdReader is a small standalone Win32 Markdown viewer for local documentation.
 
-FlexiSoftMdReader is a lightweight standalone Markdown viewer for Windows XP and modern systems.
+It is intended for situations where a simple local `.md` viewer is more practical than relying on file associations, a browser, an editor, or modern Windows components. Typical use cases are service documentation, machine documentation, offline documentation packages, and older industrial PCs.
 
-## Quick Links
+## Quick start
 
-- **[Usage](Usage)** – Command line usage examples
-- **[Build Windows XP](Build-Windows-XP)** – How to build with XP support
-- **[Markdown Support](Markdown-Support)** – Supported Markdown syntax
-- **[Font Handling](Font-Handling)** – Font configuration
-- **[FlexiSoft Runtime Integration](FlexiSoft-Runtime-Integration)** – Runtime integration guide
-- **[Release Process](Release-Process)** – How to create releases
-- **[Troubleshooting](Troubleshooting)** – Common issues and solutions
+Open one of the included examples:
 
-## Key Features
+```bat
+FlexiSoftMdReader.exe "examples\markdown_basic.md"
+FlexiSoftMdReader.exe "examples\markdown_tables.md"
+FlexiSoftMdReader.exe "examples\markdown_images.md"
+```
 
-- Windows XP compatible (subsystem 5.01)
-- Standalone executable (no .NET, no WebView2)
-- Read-only Markdown viewer
-- Font customization support
-- Relative image paths
+Open an example with a bundled font file:
 
-## Getting Started
+```bat
+FlexiSoftMdReader.exe "examples\markdown_basic.md" "examples\fonts\NotoSans-Regular.ttf"
+```
 
-1. Download from: https://github.com/KVLab/FlexiSoftMdReader/releases
-2. Extract and copy `FlexiSoftMdReader.exe` to your application folder
-3. Run: `FlexiSoftMdReader.exe "path\to\file.md"`
+## Wiki pages
 
-For detailed usage, see [Usage](Usage).
+- [Usage](Usage) - command line usage and examples
+- [Markdown Support](Markdown-Support) - supported Markdown subset
+- [Font Handling](Font-Handling) - system fonts and font file usage
+- [Build Windows XP](Build-Windows-XP) - build notes for XP-compatible Win32 output
+- [Release Process](Release-Process) - clean release package workflow
+- [Troubleshooting](Troubleshooting) - common issues
+- [FlexiSoft Runtime Integration](FlexiSoft-Runtime-Integration) - optional integration notes
 
-## Repository
+## Key features
 
-- **GitHub**: https://github.com/KVLab/FlexiSoftMdReader
-- **Source**: C++ Win32 application
-- **License**: See repository for details
-
+- Win32 standalone executable
+- XP-compatible build target
+- read-only Markdown display
+- UTF-8 support
+- relative image paths
+- optional font argument
+- no .NET, WebView2, Qt or MFC
