@@ -1,21 +1,19 @@
 # Usage
 
-FlexiSoftMdReader is launched from the command line with a Markdown file path and an optional font argument.
+FlexiSoftMdReader is started from the command line with a Markdown file path and an optional font argument.
 
-## Basic command
+## Command format
 
 ```bat
 FlexiSoftMdReader.exe "<markdown-file>" [font]
 ```
 
-## Parameters
-
-| Parameter | Required | Description |
+| Argument | Required | Description |
 | --- | --- | --- |
-| `<markdown-file>` | yes | Path to the Markdown file to open. |
+| `<markdown-file>` | yes | Markdown file to open. |
 | `[font]` | no | System font name or path to a TrueType font file. |
 
-## Included examples
+## Basic examples
 
 Open the basic Markdown example:
 
@@ -35,16 +33,22 @@ Open the image example:
 FlexiSoftMdReader.exe "examples\markdown_images.md"
 ```
 
-## System font
+## Use a system font
 
 ```bat
 FlexiSoftMdReader.exe "examples\markdown_basic.md" "Tahoma"
 FlexiSoftMdReader.exe "examples\markdown_basic.md" "Arial"
 ```
 
-## Font file
+## Use the bundled font file
 
-The release package includes a sample font in `examples\fonts`.
+The example package contains:
+
+```text
+examples\fonts\NotoSans-Regular.ttf
+```
+
+Run:
 
 ```bat
 FlexiSoftMdReader.exe "examples\markdown_basic.md" "examples\fonts\NotoSans-Regular.ttf"
@@ -55,22 +59,18 @@ FlexiSoftMdReader.exe "examples\markdown_basic.md" "examples\fonts\NotoSans-Regu
 Always quote paths that may contain spaces:
 
 ```bat
-FlexiSoftMdReader.exe "My Documents\README.md"
+FlexiSoftMdReader.exe "C:\Machine Documentation\README.md"
 FlexiSoftMdReader.exe "examples\markdown_basic.md" "examples\fonts\NotoSans-Regular.ttf"
 ```
 
-## Image paths
+## What the viewer does not do
 
-Image paths inside Markdown are resolved relative to the opened Markdown file.
+FlexiSoftMdReader is not an editor. It only displays the document.
 
-Example inside `examples\markdown_images.md`:
+It does not:
 
-```markdown
-![Sample image](assets/sample_image.png)
-```
-
-The image is loaded from:
-
-```text
-examples\assets\sample_image.png
-```
+- save changes,
+- modify the opened file,
+- change `.md` file associations,
+- execute scripts,
+- use external CSS.

@@ -1,16 +1,16 @@
 # Troubleshooting
 
-## Markdown file does not open
+## The Markdown file does not open
 
 Check:
 
-- the file path is correct,
-- the path is quoted,
 - the file exists,
+- the path is correct,
+- the path is quoted,
 - the file is readable,
-- the file is encoded as UTF-8.
+- the file is saved as UTF-8.
 
-Example:
+Try one of the included examples:
 
 ```bat
 FlexiSoftMdReader.exe "examples\markdown_basic.md"
@@ -18,7 +18,7 @@ FlexiSoftMdReader.exe "examples\markdown_basic.md"
 
 ## Images are missing
 
-Image paths in Markdown are resolved relative to the opened Markdown file.
+Image paths are resolved relative to the opened Markdown file.
 
 For example, inside:
 
@@ -26,7 +26,7 @@ For example, inside:
 examples\markdown_images.md
 ```
 
-this Markdown:
+this image path:
 
 ```markdown
 ![Sample image](assets/sample_image.png)
@@ -41,10 +41,10 @@ examples\assets\sample_image.png
 Check:
 
 - the image file exists,
-- the relative path is correct,
+- the path is correct,
 - the image format is supported.
 
-Supported formats:
+Supported image formats:
 
 ```text
 PNG, JPG/JPEG, GIF, BMP
@@ -52,7 +52,7 @@ PNG, JPG/JPEG, GIF, BMP
 
 ## Font does not load
 
-Check the font path.
+Check the font name or font file path.
 
 Bundled example font:
 
@@ -70,54 +70,33 @@ If the font cannot be loaded, the viewer falls back to a safe system font.
 
 ## Paths with spaces
 
-Always quote paths:
+Always quote paths with spaces:
 
 ```bat
-FlexiSoftMdReader.exe "My Documents\README.md"
+FlexiSoftMdReader.exe "C:\Machine Documentation\README.md"
 ```
 
-## Wrong working directory
+## Relative paths do not work
 
-Relative paths are interpreted from the current working directory for command line arguments.
+Run the command from the folder where the release package was extracted, or use full paths.
 
-If unsure, run the command from the folder where `FlexiSoftMdReader.exe` is located, or use full paths.
-
-## XP compatibility
-
-Check executable headers:
-
-```bat
-dumpbin /headers FlexiSoftMdReader.exe | findstr /i "subsystem machine"
-```
-
-Expected for XP-compatible build:
+Example release package layout:
 
 ```text
-14C machine (x86)
-5.01 subsystem version
-2 subsystem (Windows GUI)
+FlexiSoftMdReader.exe
+examples\markdown_basic.md
+examples\assets\sample_image.png
+examples\fonts\NotoSans-Regular.ttf
 ```
 
-## Build output accidentally appears in Git
-
-Check:
+Working command:
 
 ```bat
-git status
+FlexiSoftMdReader.exe "examples\markdown_images.md"
 ```
 
-Build output should be ignored by `.gitignore`.
+## The viewer opens, but formatting looks simple
 
-Do not commit:
+This is normal.
 
-```text
-.vs/
-Release/
-Debug/
-*.exe
-*.zip
-*.pdb
-*.ilk
-*.obj
-*.tlog
-```
+FlexiSoftMdReader is intentionally a simple local documentation viewer. It is not a full GitHub Flavored Markdown renderer and does not use external CSS.

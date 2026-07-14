@@ -1,10 +1,8 @@
 # Markdown Support
 
-FlexiSoftMdReader supports a practical Markdown subset for local service documentation.
+FlexiSoftMdReader supports a practical Markdown subset for local documentation.
 
-It is not a full GitHub Flavored Markdown renderer. The goal is simple and reliable local display on older Windows systems.
-
-## Supported syntax
+It is not a full GitHub Flavored Markdown renderer. The goal is simple and reliable local display.
 
 ## Headings
 
@@ -14,21 +12,31 @@ It is not a full GitHub Flavored Markdown renderer. The goal is simple and relia
 ### Heading 3
 ```
 
-## Lists
+## Paragraphs
+
+Regular text is displayed as paragraphs.
 
 ```markdown
-- item
-- item
-- item
+This is a simple paragraph.
 ```
+
+## Bullet lists
 
 ```markdown
-1. first
-2. second
-3. third
+- first item
+- second item
+- third item
 ```
 
-## Emphasis
+## Numbered lists
+
+```markdown
+1. first item
+2. second item
+3. third item
+```
+
+## Bold and italic text
 
 ```markdown
 **bold text**
@@ -38,7 +46,7 @@ It is not a full GitHub Flavored Markdown renderer. The goal is simple and relia
 ## Inline code
 
 ```markdown
-Use `FlexiSoftMdReader.exe` to open a document.
+Use `FlexiSoftMdReader.exe` to open a Markdown file.
 ```
 
 ## Fenced code blocks
@@ -51,13 +59,14 @@ FlexiSoftMdReader.exe "examples\markdown_basic.md"
 
 ## Tables
 
-Simple Markdown tables are rendered as readable text.
+Simple tables are supported as readable text.
 
 ```markdown
-| Name | Description |
+| File | Purpose |
 | --- | --- |
-| README.md | main documentation |
-| examples | sample files |
+| markdown_basic.md | basic syntax |
+| markdown_tables.md | table syntax |
+| markdown_images.md | image syntax |
 ```
 
 ## Links
@@ -65,7 +74,7 @@ Simple Markdown tables are rendered as readable text.
 Links are displayed as text.
 
 ```markdown
-[GitHub](https://github.com/KVLab/FlexiSoftMdReader)
+[Project repository](https://github.com/KVLab/FlexiSoftMdReader)
 ```
 
 ## Images
@@ -74,20 +83,6 @@ Relative image paths are supported.
 
 ```markdown
 ![Sample image](assets/sample_image.png)
-![Warning icon](assets/warning_icon.png)
-```
-
-If the opened file is:
-
-```text
-examples\markdown_images.md
-```
-
-then images are loaded from:
-
-```text
-examples\assets\sample_image.png
-examples\assets\warning_icon.png
 ```
 
 Supported image formats:
@@ -98,8 +93,11 @@ PNG, JPG/JPEG, GIF, BMP
 
 ## Intentional limitations
 
-- no JavaScript
-- no external CSS
-- no editing
-- no advanced GitHub-specific extensions
-- simple table rendering only
+These limitations are intentional:
+
+- no editing,
+- no JavaScript,
+- no external CSS,
+- no advanced GitHub-specific extensions,
+- no complex table layout,
+- links are displayed as text.

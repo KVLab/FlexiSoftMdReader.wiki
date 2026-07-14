@@ -1,16 +1,40 @@
-# FlexiSoftMdReader Wiki
+# FlexiSoftMdReader
 
 FlexiSoftMdReader is a small standalone Win32 Markdown viewer for local documentation.
 
-It is intended for situations where a simple local `.md` viewer is more practical than relying on file associations, a browser, an editor, or modern Windows components. Typical use cases are service documentation, machine documentation, offline documentation packages, and older industrial PCs.
+It is meant for simple offline documentation packages, service documentation, machine documentation, and older Windows systems where relying on file associations, browsers, editors, or modern Windows components is not practical.
 
-## Quick start
+## What it does
 
-Open one of the included examples:
+- opens local Markdown files,
+- displays documents read-only,
+- supports UTF-8 text,
+- supports relative image paths,
+- supports an optional font argument,
+- supports system font names and TrueType font files,
+- does not modify opened files,
+- does not change Windows file associations,
+- does not require .NET, WebView2, Qt or MFC.
+
+## Start with the examples
+
+The release package contains example files in the `examples` folder.
+
+Open the basic Markdown example:
 
 ```bat
 FlexiSoftMdReader.exe "examples\markdown_basic.md"
+```
+
+Open the table example:
+
+```bat
 FlexiSoftMdReader.exe "examples\markdown_tables.md"
+```
+
+Open the image example:
+
+```bat
 FlexiSoftMdReader.exe "examples\markdown_images.md"
 ```
 
@@ -22,20 +46,9 @@ FlexiSoftMdReader.exe "examples\markdown_basic.md" "examples\fonts\NotoSans-Regu
 
 ## Wiki pages
 
-- [Usage](Usage) - command line usage and examples
+- [Usage](Usage) - command line usage and basic operation
+- [Examples](Examples) - description of the included example files
 - [Markdown Support](Markdown-Support) - supported Markdown subset
-- [Font Handling](Font-Handling) - system fonts and font file usage
-- [Build Windows XP](Build-Windows-XP) - build notes for XP-compatible Win32 output
-- [Release Process](Release-Process) - clean release package workflow
-- [Troubleshooting](Troubleshooting) - common issues
-- [FlexiSoft Runtime Integration](FlexiSoft-Runtime-Integration) - optional integration notes
-
-## Key features
-
-- Win32 standalone executable
-- XP-compatible build target
-- read-only Markdown display
-- UTF-8 support
-- relative image paths
-- optional font argument
-- no .NET, WebView2, Qt or MFC
+- [Images and Paths](Images-and-Paths) - relative paths and image loading
+- [Font Handling](Font-Handling) - system fonts and bundled font files
+- [Troubleshooting](Troubleshooting) - common problems and fixes

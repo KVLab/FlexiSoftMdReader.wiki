@@ -2,12 +2,12 @@
 
 FlexiSoftMdReader accepts an optional second command line argument for font selection.
 
-The font argument can be:
+The font argument can be either:
 
 - a Windows system font name,
 - a path to a TrueType font file.
 
-## Default font
+## Default behavior
 
 If no font is specified, the viewer uses a safe system font.
 
@@ -17,33 +17,37 @@ FlexiSoftMdReader.exe "examples\markdown_basic.md"
 
 ## System font
 
+Use a font installed in Windows:
+
 ```bat
 FlexiSoftMdReader.exe "examples\markdown_basic.md" "Tahoma"
 FlexiSoftMdReader.exe "examples\markdown_basic.md" "Arial"
 ```
 
-## Font file
+## Bundled font file
 
-The release package includes a sample font under:
+The release examples include:
 
 ```text
 examples\fonts\NotoSans-Regular.ttf
 ```
 
-Run:
+Use it like this:
 
 ```bat
 FlexiSoftMdReader.exe "examples\markdown_basic.md" "examples\fonts\NotoSans-Regular.ttf"
 ```
 
-## Fallback behavior
+## Paths with spaces
 
-If the requested font file cannot be loaded, or if the requested system font is not available, the viewer falls back to a safe system font.
+Quote the font path:
 
-This is intentional. Documentation should still open even when the preferred font is missing.
+```bat
+FlexiSoftMdReader.exe "examples\markdown_basic.md" "fonts\My Font.ttf"
+```
 
-## Practical notes
+## Fallback
 
-- Quote font paths that contain spaces.
-- Keep bundled fonts close to the documentation package.
-- For portable release packages, use a relative font path such as `examples\fonts\NotoSans-Regular.ttf`.
+If the requested font cannot be loaded, the viewer falls back to a safe system font.
+
+This keeps documentation readable even when an optional bundled font is missing or a system font is not installed.
